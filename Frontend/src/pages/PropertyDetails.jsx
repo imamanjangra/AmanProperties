@@ -276,7 +276,7 @@ function ContactForm({ property }) {
   };
 
   const handleWhatsapp = () => {
-    const phoneNo = "919255446593"; // your WhatsApp number
+    const phoneNo = "919991113164"; // your WhatsApp number
     const propertyName = property?.propertyName || "this property"; // fallback
 
     // Medium-length message
@@ -288,9 +288,9 @@ function ContactForm({ property }) {
 
   const callNow = () => {
     if (/Mobi|Android/i.test(navigator.userAgent)) {
-      window.location.href = "tel:+919255446593";
+      window.location.href = "tel:+919991113164";
     } else {
-      toast.error("Please call this number from your mobile: +91 9255446593");
+      toast.error("Please call this number from your mobile: +91 9991113164");
     }
   };
 

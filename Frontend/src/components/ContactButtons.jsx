@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function ContactButtons() {
   const navigate = useNavigate();
-  const phoneNo = "919255446593"; // use country code for call & whatsapp
+  const phoneNo = "919991113164"; // use country code for call & whatsapp
   const message =
     "Hi, I'm interested in a property listed on your website. Could you please share more details?";
 
@@ -14,9 +14,9 @@ export default function ContactButtons() {
 
   const callNow = () => {
     if (/Mobi|Android/i.test(navigator.userAgent)) {
-      window.location.href = "tel:+919255446593";
+      window.location.href = "tel:+919991113164";
     } else {
-      toast.error("Please call this number from your mobile: +91 9255446593")
+      toast.error("Please call this number from your mobile: +91 9991113164")
     }
   };
 

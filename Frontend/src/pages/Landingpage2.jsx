@@ -514,7 +514,7 @@ export default function Landingpage2() {
 
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-[#c6a46c]" />
-                  +91 9255446593
+                  +91 9991113164
                 </li>
 
                 <li className="flex items-center gap-2">

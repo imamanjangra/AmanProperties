@@ -11,7 +11,7 @@ const ContactPage = () => {
   const [purpose, setPurpose] = useState("");
   const [propertype, setPropertype] = useState("");
 
-  const phoneNo = 9255446593;
+  const phoneNo = 9991113164; // use country code for call & whatsapp
   const message =
     "Hi, I'm interested in a property listed on your website. Could you please share more details?";
   const handleWhatsapp = () => {
@@ -58,9 +58,9 @@ const ContactPage = () => {
 
   const callNow = () => {
     if (/Mobi|Android/i.test(navigator.userAgent)) {
-      window.location.href = "tel:+919255446593";
+      window.location.href = "tel:+919991113164";
     } else {
-      toast.error("Please call this number from your mobile: +91 9255446593");
+      toast.error("Please call this number from your mobile: +91 9991113164");
     }
   };
 
@@ -235,7 +235,7 @@ const ContactPage = () => {
                         href="tel:+1234567890"
                         className="text-gray-600 hover:text-[#d4af37] transition-colors"
                       >
-                        +91 9255446593
+                        +91 9991113164
                       </a>
                     </div>
                   </div>

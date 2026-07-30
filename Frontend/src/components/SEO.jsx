@@ -10,7 +10,7 @@ export default function SEO({
   type = "website"
 }) {
   const siteName = "Aman Properties";
-  const phoneNumber = "+91 9255446593";
+  const phoneNumber = "+91 9991113164"; // Updated phone number for SEO purposes
   const location = useLocation();
 
   // 1. Force the domain to be consistent (prevents the Bing "alternate version" error)
