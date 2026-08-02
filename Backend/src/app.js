@@ -8,13 +8,9 @@ app.use(
   cors({
     origin: function (origin, callback) {
       const allowedOrigins = [
-        "http://localhost:5173",
-        "http://localhost:3000",
-        "http://localhost:5174",
         "https://amanproperties.me",
         "https://amanproperties.onrender.com",
         "https://amanproperties-admin.onrender.com",
-        "https://aman-properties.vercel.app"
       ];
       // Allow requests with no origin (like mobile apps or curl)
       if (!origin) return callback(null, true);
