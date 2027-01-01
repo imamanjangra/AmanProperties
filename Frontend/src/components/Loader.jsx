@@ -1,68 +1,57 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import AnimatedLogo from "./AnimatedLogo";
+import { useEffect } from "react";
 import API from "../service/Api";
 
 export default function Loader({ onFinish }) {
-  const [exit, setExit] = useState(false);
-
   useEffect(() => {
+    let cancelled = false;
+
     const startLoader = async () => {
+      const minimumDisplayTime = new Promise((resolve) => {
+        setTimeout(resolve, 1000);
+      });
+
       try {
-        // Wake up backend
         await API.get("/users/wakeup");
-
-        // Keep animation visible for minimum 3.5 seconds
-        await new Promise((resolve) => setTimeout(resolve, 3500));
-
-        setExit(true);
-
-        // Wait for exit animation
-        setTimeout(() => {
-          onFinish();
-        }, 900);
       } catch (error) {
         console.log("Wakeup failed:", error);
-
-        // Still continue after timeout so user isn't stuck forever
-        setTimeout(() => {
-          setExit(true);
-
-          setTimeout(() => {
-            onFinish();
-          }, 900);
-        }, 3500);
       }
+
+      await minimumDisplayTime;
+      if (!cancelled) onFinish();
     };
 
     startLoader();
+
+    return () => {
+      cancelled = true;
+    };
   }, [onFinish]);
 
   return (
-    <motion.div
-      className="fixed inset-0 bg-white z-[9999] flex items-center justify-center"
-      animate={exit ? { y: "-100%" } : { y: 0 }}
-      transition={{ duration: 0.9 }}
-    >
-      <div className="text-center">
-        <AnimatedLogo />
-
-        <p className="mt-4 text-gray-500 tracking-[6px] text-xs">
-          BUILDING DREAMS INTO REALITY
-        </p>
-
-        <div className="w-56 h-[2px] bg-gray-200 mx-auto mt-8 overflow-hidden">
-          <motion.div
-            className="h-full bg-[#D4A017]"
-            initial={{ width: 0 }}
-            animate={{ width: "100%" }}
-            transition={{
-              duration: 1.2,
-              delay: 2.2,
-            }}
+    <main className="fixed inset-0 z-9999 flex items-center justify-center bg-[#f7f5ef] px-5 py-6">
+      <section className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-[#e9e1d0] bg-white px-6 py-7 text-center shadow-xl sm:px-8 sm:py-9">
+        <div
+          aria-hidden="true"
+          className="mb-5 h-1 w-12 rounded-full bg-[#D4A017]"
+        />
+        <div className="aspect-square w-44 max-w-[60vw] rounded-full border border-[#eee7d9] bg-[#faf9f5] p-2 shadow-sm sm:w-52">
+          <img
+            src="/aman proeprties logo .jpeg"
+            alt="Aman Properties"
+            className="h-full w-full rounded-full object-contain"
           />
         </div>
-      </div>
-    </motion.div>
+        <h1 className="mt-5 text-xl font-semibold tracking-tight text-[#26231e] sm:text-2xl">
+          Find a place to call home.
+        </h1>
+        <p className="mt-2 max-w-xs text-sm leading-6 text-stone-500">
+          Discover your next move with Aman Properties.
+        </p>
+        <div
+          aria-hidden="true"
+          className="mt-5 h-px w-14 bg-[#D4A017]"
+        />
+      </section>
+    </main>
   );
 }

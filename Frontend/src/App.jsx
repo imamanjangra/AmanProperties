@@ -21,13 +21,13 @@ import { AuthContext } from "./Contexts/auth.context.jsx";
 import ProtectedRoute from "../ProtectedRoute.jsx";
 import TermsConditionsPage from "./pages/TermsConditionsPage.jsx";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage.jsx";
-import Loader from "./components/Loader.jsx";
+
 
 function App() {
  const { user } = useContext(AuthContext);
 const location = useLocation();
 
-const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 useEffect(() => {
   if (location.pathname !== "/") {
     setLoading(false);
@@ -72,7 +72,7 @@ useEffect(() => {
 
 // RETURN AFTER ALL HOOKS
 if (loading) {
-  return <Loader />;
+    return null;
 } // Runs every time the user moves to a new page
   // ------------------------------
 
